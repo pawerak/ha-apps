@@ -1,13 +1,13 @@
 # AirTrail
 
-Osobista historia lotów: mapa świata, statystyki i import z innych aplikacji. Dodatek uruchamia oficjalny obraz projektu [AirTrail](https://github.com/johanohly/AirTrail).
+Personal flight history: a world map, statistics and import from other apps. This app runs the official image of the [AirTrail](https://github.com/johanohly/AirTrail) project.
 
-![Podgląd AirTrail](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
+![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
 
-## W skrócie
+## In short
 
-1. Zainstaluj i uruchom dodatek PostgreSQL (wersja 13 lub nowsza).
-2. W konfiguracji AirTrail wpisz adres, nowe hasło bazy i, tylko za pierwszym razem, hasło administratora PostgreSQL.
-3. Uruchom dodatek, otwórz AirTrail i załóż konto właściciela.
+1. Install and start a PostgreSQL app (version 13 or newer).
+2. In the AirTrail configuration, enter the address, a new database password and, only the first time, the PostgreSQL administrator password.
+3. Start the app, open AirTrail and create the owner account.
 
-Szczegóły są w zakładce „Dokumentacja” lub w pliku [DOCS.md](https://github.com/pawerak/ha-apps/blob/main/airtrail/DOCS.md).
+See the "Documentation" tab or [DOCS.md](https://github.com/pawerak/ha-apps/blob/main/airtrail/DOCS.md) (in Polish) for details.

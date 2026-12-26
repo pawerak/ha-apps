@@ -1,62 +1,62 @@
 # ha-apps
 
-Repozytorium dodatków (aplikacji) do Home Assistant.
+A repository of apps (add-ons) for Home Assistant.
 
-[![Dodaj repozytorium do Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fpawerak%2Fha-apps)
+[![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fpawerak%2Fha-apps)
 
-| Dodatek | Do czego służy | Architektury | Port |
+| App | What it does | Architectures | Port |
 |---|---|---|---|
-| [AirTrail](airtrail/) | Osobista historia lotów z mapą i statystykami | amd64, aarch64 | 8300 |
+| [AirTrail](airtrail/) | Personal flight history with a map and statistics | amd64, aarch64 | 8300 |
 
 ## AirTrail
 
-[AirTrail](https://github.com/johanohly/AirTrail) zapisuje Twoje loty we własnej bazie i pokazuje je na mapie świata.
+[AirTrail](https://github.com/johanohly/AirTrail) stores your flights in your own database and shows them on a world map.
 
-![Podgląd AirTrail](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
+![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
 
-- Mapa wszystkich lotów, lista i statystyki.
-- Import między innymi z MyFlightradar24, App in the Air, TripIt, Flighty i OpenFlights.
-- Osobne konta dla kilku osób, jasny i ciemny motyw.
-- Loty w Home Assistant dzięki osobnej [integracji](#loty-w-home-assistant).
+- A map of all your flights, a flight list and statistics.
+- Import from MyFlightradar24, App in the Air, TripIt, Flighty, OpenFlights and others.
+- Separate accounts for several people, light and dark theme.
+- Flights in Home Assistant through a separate [integration](#flights-in-home-assistant).
 
-### Wymagania
+### Requirements
 
-- Home Assistant OS na komputerze 64-bitowym (amd64 lub aarch64).
-- Działający dodatek PostgreSQL w wersji 13 lub nowszej, np. Postgres z [repozytorium alexbelgium](https://github.com/alexbelgium/hassio-addons).
-- Ok. 600 MB wolnej pamięci RAM przy pierwszym uruchomieniu. Potem dodatek zużywa znacznie mniej.
+- Home Assistant OS on a 64-bit machine (amd64 or aarch64).
+- A running PostgreSQL app, version 13 or newer, e.g. Postgres from the [alexbelgium repository](https://github.com/alexbelgium/hassio-addons).
+- About 600 MB of free RAM for the first start. After that the app uses much less.
 
-### Szybka instalacja
+### Quick installation
 
-1. Kliknij przycisk „Add app repository” na górze strony. Możesz też wejść w Ustawienia → Aplikacje → sklep z aplikacjami → trzy kropki → Repozytoria i wkleić `https://github.com/pawerak/ha-apps`.
-2. Znajdź w sklepie **AirTrail** i kliknij „Zainstaluj”.
-3. W zakładce „Konfiguracja” włącz pokazywanie opcji nieobowiązkowych i uzupełnij:
+1. Click the "Add app repository" button at the top of this page. You can also go to Settings → Apps → app store → three-dot menu → Repositories and paste `https://github.com/pawerak/ha-apps`.
+2. Find **AirTrail** in the store and click "Install".
+3. In the "Configuration" tab, turn on showing optional settings and fill in:
 
-   | Pole | Co wpisać |
+   | Field | What to enter |
    |---|---|
-   | Adres AirTrail (`origin`) | Adres, pod którym będziesz otwierać AirTrail, np. `http://ADRES-HA:8300` |
-   | Hasło bazy AirTrail (`database_password`) | Nowe hasło, tylko dla AirTrail |
-   | Hasło administratora PostgreSQL (`postgres_admin_password`) | Hasło z konfiguracji dodatku PostgreSQL, potrzebne tylko za pierwszym razem |
+   | AirTrail address (`origin`) | The address you will use to open AirTrail, e.g. `http://HA-ADDRESS:8300` |
+   | AirTrail database password (`database_password`) | A new password used only by AirTrail |
+   | PostgreSQL administrator password (`postgres_admin_password`) | The password from the PostgreSQL app configuration, needed only the first time |
 
-4. Uruchom dodatek. Sam założy osobną bazę dla AirTrail.
-5. Otwórz wpisany adres i załóż pierwsze konto. Będzie to konto właściciela.
-6. Usuń hasło administratora PostgreSQL z konfiguracji AirTrail.
+4. Start the app. It creates a separate database for AirTrail.
+5. Open the address you entered and create the first account. It becomes the owner account.
+6. Remove the PostgreSQL administrator password from the AirTrail configuration.
 
-Pełny opis, w tym kopie zapasowe i rozwiązywanie problemów, jest w [dokumentacji dodatku](airtrail/DOCS.md).
+The full guide, including backups and troubleshooting, is in the [app documentation](airtrail/DOCS.md) (in Polish).
 
-### Loty w Home Assistant
+### Flights in Home Assistant
 
-Integracja [hass-airtrail](https://github.com/owenvoke/hass-airtrail) dodaje czujniki (np. następny lot, liczba lotów, dystans), kalendarz i kartę na pulpit. Instaluje się ją osobno, jako własne repozytorium w HACS. Podaje się w niej adres AirTrail i klucz API z Settings → Security.
+The [hass-airtrail](https://github.com/owenvoke/hass-airtrail) integration adds sensors (such as next flight, number of flights and distance), a calendar and a dashboard card. Install it separately, as a custom repository in the Home Assistant Marketplace (HACS on 2026.10 and older). It asks for the AirTrail address and an API key from Settings → Security.
 
-## Aktualizacje
+## Updates
 
-Gdy w repozytorium pojawi się nowa wersja, Home Assistant pokaże przycisk „Aktualizuj”. Przed aktualizacją AirTrail zrób kopię dodatku PostgreSQL, bo tam są zapisane loty.
+When a new version appears in this repository, Home Assistant shows an "Update" button. Back up the PostgreSQL app before updating AirTrail, because that is where your flights are stored.
 
-Nowych wydań AirTrail szuka codziennie automat [AirTrail - nowe wydanie](.github/workflows/airtrail-nowe-wydanie.yaml). Podnosi wersję, sprawdza, czy dodatek uruchamia się na bazie z poprzedniej wersji, i otwiera pull request. Zmiana trafia do Home Assistant dopiero po jego zatwierdzeniu.
+A daily [workflow](.github/workflows/airtrail-nowe-wydanie.yaml) looks for new AirTrail releases. It bumps the version, checks that the app starts on a database from the previous version, and opens a pull request. The change reaches Home Assistant only after the pull request is merged.
 
-## Problemy
+## Issues
 
-Błędy instalacji i uruchamiania dodatku zgłaszaj [tutaj](https://github.com/pawerak/ha-apps/issues), a błędy samej aplikacji [autorom AirTrail](https://github.com/johanohly/AirTrail/issues).
+Report problems with installing or starting the app [here](https://github.com/pawerak/ha-apps/issues), and problems with AirTrail itself to the [AirTrail authors](https://github.com/johanohly/AirTrail/issues).
 
-## Licencja
+## License
 
-Dodatek korzysta z oficjalnego obrazu i logo projektu AirTrail, udostępnianego na licencji GPL-3.0. To nieoficjalny dodatek, niezwiązany z autorami AirTrail.
+The app uses the official image and logo of the AirTrail project, which is released under the GPL-3.0 license. This is an unofficial app, not affiliated with the AirTrail authors.
