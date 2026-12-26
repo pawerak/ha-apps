@@ -1,0 +1,27 @@
+configuration:
+  origin:
+    name: Adres AirTrail
+    description: Dokładnie ten adres, który wpisujesz w przeglądarce, z portem i bez ukośnika na końcu, np. http://ADRES-HA:8300. Inny adres uniemożliwi logowanie.
+  database_host:
+    name: Serwer bazy
+    description: Nazwa hosta dodatku PostgreSQL. Domyślna pasuje do dodatku Postgres z repozytorium alexbelgium.
+  database_port:
+    name: Port bazy
+  database_name:
+    name: Nazwa bazy
+  database_user:
+    name: Użytkownik bazy
+  database_password:
+    name: Hasło bazy AirTrail
+    description: Nowe hasło tylko dla AirTrail. Wymyśl je przy pierwszym uruchomieniu i potem nie zmieniaj.
+  postgres_admin_user:
+    name: Administrator PostgreSQL
+    description: Potrzebny tylko przy pierwszym uruchomieniu. Puste pole oznacza „postgres”.
+  postgres_admin_password:
+    name: Hasło administratora PostgreSQL
+    description: Potrzebne tylko przy pierwszym uruchomieniu, żeby dodatek założył bazę. Potem można je usunąć.
+  aerodatabox_key:
+    name: Klucz AeroDataBox
+    description: Opcjonalny. Pozwala uzupełniać dane lotu po jego numerze.
+network:
+  3000/tcp: Strona AirTrail

@@ -1,0 +1,31 @@
+name: AirTrail
+version: "3.16.0-1"
+slug: airtrail
+description: Osobista historia lotów z mapą i statystykami
+url: https://github.com/pawerak/ha-apps/tree/main/airtrail
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ports:
+  3000/tcp: 8300
+webui: "http://[HOST]:[PORT:3000]"
+watchdog: "http://[HOST]:[PORT:3000]/api/ping"
+options:
+  origin: null
+  database_host: db21ed7f-postgres-latest
+  database_port: 5432
+  database_name: airtrail
+  database_user: airtrail
+  database_password: null
+schema:
+  origin: match(^https?://[^/\s]+$)
+  database_host: str
+  database_port: port
+  database_name: match(^[a-z_][a-z0-9_]*$)
+  database_user: match(^[a-z_][a-z0-9_]*$)
+  database_password: password
+  postgres_admin_user: str?
+  postgres_admin_password: password?
+  aerodatabox_key: password?

@@ -1,0 +1,27 @@
+configuration:
+  origin:
+    name: AirTrail address
+    description: The exact address you type in the browser, with the port and no trailing slash, e.g. http://HA-ADDRESS:8300. Sign-in fails if it differs.
+  database_host:
+    name: Database host
+    description: Host name of the PostgreSQL app. The default matches the Postgres app from the alexbelgium repository.
+  database_port:
+    name: Database port
+  database_name:
+    name: Database name
+  database_user:
+    name: Database user
+  database_password:
+    name: AirTrail database password
+    description: A new password used only by AirTrail. Choose it on first start and keep it.
+  postgres_admin_user:
+    name: PostgreSQL administrator
+    description: Only needed on first start. Empty means "postgres".
+  postgres_admin_password:
+    name: PostgreSQL administrator password
+    description: Only needed on first start, so the app can create the database. You can remove it afterwards.
+  aerodatabox_key:
+    name: AeroDataBox key
+    description: Optional. Fills in flight details from the flight number.
+network:
+  3000/tcp: AirTrail web page
