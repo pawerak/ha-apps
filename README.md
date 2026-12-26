@@ -51,6 +51,8 @@ Integracja [hass-airtrail](https://github.com/owenvoke/hass-airtrail) dodaje czu
 
 Gdy w repozytorium pojawi się nowa wersja, Home Assistant pokaże przycisk „Aktualizuj”. Przed aktualizacją AirTrail zrób kopię dodatku PostgreSQL, bo tam są zapisane loty.
 
+Nowych wydań AirTrail szuka codziennie automat [AirTrail - nowe wydanie](.github/workflows/airtrail-nowe-wydanie.yaml). Podnosi wersję, sprawdza, czy dodatek uruchamia się na bazie z poprzedniej wersji, i otwiera pull request. Zmiana trafia do Home Assistant dopiero po jego zatwierdzeniu.
+
 ## Problemy
 
 Błędy instalacji i uruchamiania dodatku zgłaszaj [tutaj](https://github.com/pawerak/ha-apps/issues), a błędy samej aplikacji [autorom AirTrail](https://github.com/johanohly/AirTrail/issues).

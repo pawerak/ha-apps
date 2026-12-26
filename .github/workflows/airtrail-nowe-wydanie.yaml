@@ -1,0 +1,54 @@
+name: AirTrail - nowe wydanie
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: airtrail-nowe-wydanie
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Szukaj nowego wydania
+        id: wydanie
+        run: .github/scripts/szukaj-wydania.sh
+
+      - name: Zmień wersję
+        if: steps.wydanie.outputs.nowa
+        env:
+          NOWA: ${{ steps.wydanie.outputs.nowa }}
+        run: |
+          docker build -t airtrail-stary airtrail
+          .github/scripts/zmien-wersje.sh "$NOWA"
+
+      # Wynik testu trafia do opisu pull requesta, więc błąd nie przerywa pracy.
+      - name: Test aktualizacji
+        id: test
+        if: steps.wydanie.outputs.nowa
+        continue-on-error: true
+        run: |
+          docker build -t airtrail-nowy airtrail
+          .github/scripts/test-aktualizacji.sh airtrail-stary airtrail-nowy
+
+      - name: Otwórz pull request
+        if: steps.wydanie.outputs.nowa
+        env:
+          STARA: ${{ steps.wydanie.outputs.stara }}
+          NOWA: ${{ steps.wydanie.outputs.nowa }}
+          TEST: ${{ steps.test.outcome }}
+          PRZEBIEG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/otworz-pr.sh
