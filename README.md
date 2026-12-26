@@ -41,7 +41,7 @@ A repository of apps (add-ons) for Home Assistant.
 5. Open the address you entered and create the first account. It becomes the owner account.
 6. Remove the PostgreSQL administrator password from the AirTrail configuration.
 
-The full guide, including backups and troubleshooting, is in the [app documentation](airtrail/DOCS.md) (in Polish).
+The full guide, including backups and troubleshooting, is in the [app documentation](airtrail/DOCS.md).
 
 ### Flights in Home Assistant
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Uruchamia stary dodatek na pustej bazie, a potem nowy na tej samej bazie.
-# Sprawdza start i zmiany struktury bazy, nie wygląd ani działanie funkcji.
-# Użycie: test-aktualizacji.sh OBRAZ_STARY OBRAZ_NOWY
-# DOCKER_ARGS: dodatkowe opcje „docker run” dla AirTrail (opcjonalne).
+# Starts the old app on an empty database, then the new one on the same database.
+# Covers startup and database migrations, not the look or the features.
+# Usage: test-aktualizacji.sh OLD_IMAGE NEW_IMAGE
+# DOCKER_ARGS: extra "docker run" options for AirTrail (optional).
 set -euo pipefail
 
 siec="airtrail-test-$$"
@@ -11,7 +11,7 @@ chmod 755 "$dane"
 sprzatanie() {
   docker rm -f "$siec-app" "$siec-db" >/dev/null 2>&1 || true
   docker network rm "$siec" >/dev/null 2>&1 || true
-  # Pliki w katalogu danych należą do użytkownika z kontenera.
+  # Files in the data directory belong to the container user.
   docker run --rm -v "$dane:/d" postgres:17-alpine sh -c 'rm -rf /d/*' >/dev/null 2>&1 || true
   rm -rf "$dane" || true
 }
@@ -45,13 +45,13 @@ for obraz in "$1" "$2"; do
     fi
     sleep 3
   done
-  # Drugie sprawdzenie wyłapuje aplikację, która odpowiada i zaraz się wyłącza.
+  # The second check catches an app that responds and then exits.
   sleep 10
   docker logs "$siec-app" 2>&1 | tail -n 40
   if [[ -z "$ok" || "$(docker inspect -f '{{.State.Running}}' "$siec-app")" != true ]]; then
-    echo "::error::$obraz nie uruchomił się poprawnie."
+    echo "::error::$obraz did not start correctly."
     exit 1
   fi
   docker rm -f "$siec-app" >/dev/null
 done
-echo "Test zakończony poprawnie."
+echo "Test passed."

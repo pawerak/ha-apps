@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Porównuje wersję z airtrail/Dockerfile z najnowszym wydaniem AirTrail.
-# Wynik „nowa” jest ustawiany tylko wtedy, gdy trzeba przygotować zmianę.
+# Compares the version in airtrail/Dockerfile with the latest AirTrail release.
+# The "nowa" output is set only when an update has to be prepared.
 set -euo pipefail
 
 stara="$(sed -n 's|^FROM johly/airtrail:v||p' airtrail/Dockerfile)"
@@ -8,34 +8,34 @@ nowa="$(gh api repos/johanohly/AirTrail/releases/latest --jq '.tag_name | ltrims
 
 for wersja in "$stara" "$nowa"; do
   if [[ ! "$wersja" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "::error::Nieoczekiwany numer wersji: $wersja"
+    echo "::error::Unexpected version number: $wersja"
     exit 1
   fi
 done
 
 if [[ "$(printf '%s\n' "$stara" "$nowa" | sort -V | tail -n 1)" == "$stara" ]]; then
-  echo "AirTrail $stara jest aktualny."
+  echo "AirTrail $stara is up to date."
   exit 0
 fi
 
-# Także zamknięty pull request, żeby nie proponować odrzuconej wersji ponownie.
+# Closed pull requests count too, so a rejected version is not proposed again.
 ile="$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=all \
   -f head="${GITHUB_REPOSITORY_OWNER}:airtrail/$nowa" --jq length)"
 if [[ "$ile" != 0 ]]; then
-  echo "Pull request dla AirTrail $nowa już istnieje."
+  echo "A pull request for AirTrail $nowa already exists."
   exit 0
 fi
 
-# Obraz pojawia się na Docker Hub trochę później niż wydanie na GitHubie.
+# The image reaches Docker Hub a little later than the release reaches GitHub.
 obraz="$(docker manifest inspect "johly/airtrail:v$nowa" || true)"
 for arch in amd64 arm64; do
   if ! jq -e --arg a "$arch" 'any(.manifests[]?; .platform.architecture == $a)' <<<"$obraz" >/dev/null; then
-    echo "::notice::Obraz AirTrail $nowa ($arch) nie jest jeszcze gotowy. Spróbuję jutro."
+    echo "::notice::The AirTrail $nowa image ($arch) is not ready yet. Trying again tomorrow."
     exit 0
   fi
 done
 
-echo "Nowe wydanie: $stara -> $nowa"
+echo "New release: $stara -> $nowa"
 {
   echo "stara=$stara"
   echo "nowa=$nowa"

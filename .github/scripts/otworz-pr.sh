@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Zapisuje zmianę na gałęzi airtrail/WERSJA i otwiera pull request.
+# Commits the change to the airtrail/VERSION branch and opens a pull request.
 set -euo pipefail
 
 if [[ "$TEST" == success ]]; then
-  wynik="✅ Test aktualizacji z $STARA do $NOWA przeszedł: dodatek startuje na bazie z poprzedniej wersji."
+  wynik="✅ The update test from $STARA to $NOWA passed: the app starts on a database from the previous version."
 else
-  wynik="❌ **Test aktualizacji nie przeszedł. Nie zatwierdzaj tej zmiany** bez sprawdzenia przyczyny."
+  wynik="❌ **The update test failed. Do not merge this change** before checking why."
 fi
 
 galaz="airtrail/$NOWA"
@@ -14,19 +14,25 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -b "$galaz"
 git add airtrail README.md
 git commit -m "feat: AirTrail $NOWA"
-# Gałąź może zostać po przebiegu, w którym nie udało się otworzyć pull requesta.
+# The branch may be left over from a run that failed to open the pull request.
 git push --force origin "$galaz"
 
-gh pr create --base main --head "$galaz" --title "AirTrail $NOWA" --body "$(
+adres="$(gh pr create --base main --head "$galaz" --title "AirTrail $NOWA" --body "$(
   cat <<OPIS
-Nowe wydanie AirTrail: $STARA → $NOWA.
+New AirTrail release: $STARA → $NOWA.
 
-$wynik [Przebieg testu]($PRZEBIEG)
+$wynik [Test run]($PRZEBIEG)
 
-**Przed zatwierdzeniem** przeczytaj [listę zmian](https://github.com/johanohly/AirTrail/releases/tag/v$NOWA) i [wszystkie zmiany od $STARA](https://github.com/johanohly/AirTrail/compare/v$STARA...v$NOWA).
+**Before merging**, read the [release notes](https://github.com/johanohly/AirTrail/releases/tag/v$NOWA) and [all changes since $STARA](https://github.com/johanohly/AirTrail/compare/v$STARA...v$NOWA).
 
-**Po zatwierdzeniu** Home Assistant pokaże przycisk „Aktualizuj”. Przed kliknięciem zrób kopię dodatku PostgreSQL.
+**After merging**, Home Assistant shows an "Update" button. Back up the PostgreSQL app before clicking it.
 
-Zamknięcie bez zatwierdzenia pomija tę wersję.
+Closing this without merging skips this version.
 OPIS
-)"
+)")"
+echo "$adres"
+
+# Assigning the owner makes GitHub notify them about the pull request.
+gh api -X POST "repos/$GITHUB_REPOSITORY/issues/${adres##*/}/assignees" \
+  -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --silent ||
+  echo "::warning::Could not assign the pull request to $GITHUB_REPOSITORY_OWNER."

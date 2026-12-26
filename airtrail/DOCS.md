@@ -1,37 +1,37 @@
 # AirTrail
 
-## Wymagania
+## Requirements
 
-- Home Assistant OS na komputerze 64-bitowym (amd64 lub aarch64).
-- Działający dodatek PostgreSQL w wersji 13 lub nowszej, np. Postgres z repozytorium alexbelgium.
-- Ok. 600 MB wolnej pamięci RAM przy pierwszym uruchomieniu, potem znacznie mniej.
+- Home Assistant OS on a 64-bit machine (amd64 or aarch64).
+- A running PostgreSQL app, version 13 or newer, e.g. Postgres from the alexbelgium repository.
+- About 600 MB of free RAM for the first start, much less after that.
 
-## Pierwsze uruchomienie
+## First start
 
-1. W zakładce „Konfiguracja” wpisz:
-   - `origin`: adres, pod którym będziesz otwierać AirTrail, np. `http://ADRES-HA:8300`,
-   - `database_password`: nowe hasło tylko dla AirTrail,
-   - `postgres_admin_password`: hasło administratora z konfiguracji dodatku PostgreSQL (opcje nieobowiązkowe są ukryte pod przełącznikiem).
-2. Uruchom dodatek. Sam założy użytkownika i bazę `airtrail`. Innych baz nie zmienia.
-3. Otwórz AirTrail i załóż pierwsze konto. Jest ono kontem właściciela.
-4. Usuń `postgres_admin_password` z konfiguracji. Nie jest już potrzebne.
+1. In the "Configuration" tab, enter:
+   - `origin`: the address you will use to open AirTrail, e.g. `http://HA-ADDRESS:8300`,
+   - `database_password`: a new password used only by AirTrail,
+   - `postgres_admin_password`: the administrator password from the PostgreSQL app configuration (optional settings are hidden behind a switch).
+2. Start the app. It creates the `airtrail` user and database. It does not change other databases.
+3. Open AirTrail and create the first account. This is the owner account.
+4. Remove `postgres_admin_password` from the configuration. It is no longer needed.
 
-## Dostęp
+## Access
 
-AirTrail działa pod osobnym portem (domyślnie 8300), a nie wewnątrz Home Assistant, bo nie obsługuje adresu z podkatalogiem. Po zmianie portu popraw też `origin`.
+AirTrail runs on its own port (8300 by default) and not inside Home Assistant, because it does not support an address with a subpath. If you change the port, update `origin` too.
 
-## Kopia zapasowa
+## Backup
 
-- Loty, konta i ustawienia są w bazie, więc trafiają do kopii **dodatku PostgreSQL**.
-- Wgrane ikony linii lotniczych są w kopii dodatku AirTrail.
+- Flights, accounts and settings are in the database, so they are part of the **PostgreSQL app** backup.
+- Uploaded airline icons are part of the AirTrail app backup.
 
-Do pełnego odtworzenia potrzebne są obie kopie. Odinstalowanie AirTrail nie usuwa bazy.
+A full restore needs both backups. Uninstalling AirTrail does not delete the database.
 
-## Aktualizacja
+## Updating
 
-Przed aktualizacją zrób kopię dodatku PostgreSQL, bo nowa wersja może zmienić strukturę bazy.
+Back up the PostgreSQL app before updating, because a new version may change the database structure.
 
-## Rozwiązywanie problemów
+## Troubleshooting
 
-- **Błąd „Cross-site” przy logowaniu:** `origin` różni się od adresu w przeglądarce.
-- **Dodatek nie startuje:** przyczyna jest w zakładce „Log”, w wierszu `[dodatek] BŁĄD`.
+- **"Cross-site" error when signing in:** `origin` differs from the address in the browser.
+- **The app does not start:** the reason is in the "Log" tab, in the line starting with `[dodatek] BŁĄD` (log messages are in Polish).

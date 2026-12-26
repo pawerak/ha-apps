@@ -1,4 +1,4 @@
-name: AirTrail - nowe wydanie
+name: AirTrail release check
 
 on:
   schedule:
@@ -23,11 +23,11 @@ jobs:
         with:
           ref: main
 
-      - name: Szukaj nowego wydania
+      - name: Look for a new release
         id: wydanie
         run: .github/scripts/szukaj-wydania.sh
 
-      - name: Zmień wersję
+      - name: Bump the version
         if: steps.wydanie.outputs.nowa
         env:
           NOWA: ${{ steps.wydanie.outputs.nowa }}
@@ -35,8 +35,8 @@ jobs:
           docker build -t airtrail-stary airtrail
           .github/scripts/zmien-wersje.sh "$NOWA"
 
-      # Wynik testu trafia do opisu pull requesta, więc błąd nie przerywa pracy.
-      - name: Test aktualizacji
+      # The result goes into the pull request description, so a failure does not stop the job.
+      - name: Test the update
         id: test
         if: steps.wydanie.outputs.nowa
         continue-on-error: true
@@ -44,7 +44,7 @@ jobs:
           docker build -t airtrail-nowy airtrail
           .github/scripts/test-aktualizacji.sh airtrail-stary airtrail-nowy
 
-      - name: Otwórz pull request
+      - name: Open a pull request
         if: steps.wydanie.outputs.nowa
         env:
           STARA: ${{ steps.wydanie.outputs.stara }}

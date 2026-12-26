@@ -1,7 +1,7 @@
 name: AirTrail
 version: "3.16.0-1"
 slug: airtrail
-description: Osobista historia lotów z mapą i statystykami
+description: Personal flight history with a map and statistics
 url: https://github.com/pawerak/ha-apps/tree/main/airtrail
 arch:
   - amd64

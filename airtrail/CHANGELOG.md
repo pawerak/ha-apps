@@ -2,4 +2,4 @@
 
 ## 3.16.0-1
 
-- Pierwsza wersja dodatku, AirTrail 3.16.0.
+- First release of the app, AirTrail 3.16.0.

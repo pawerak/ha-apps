@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wpisuje nową wersję AirTrail do plików dodatku. Użycie: zmien-wersje.sh 3.17.0
+# Writes a new AirTrail version to the app files. Usage: zmien-wersje.sh 3.17.0
 set -euo pipefail
 
 nowa="$1"
@@ -11,7 +11,7 @@ sed -i "s|AirTrail/v${stara//./\\.}/static|AirTrail/v$nowa/static|" README.md ai
 
 wpis="## $nowa-1
 
-- AirTrail $nowa ([lista zmian](https://github.com/johanohly/AirTrail/releases/tag/v$nowa)).
+- AirTrail $nowa ([release notes](https://github.com/johanohly/AirTrail/releases/tag/v$nowa)).
 "
 {
   head -n 2 airtrail/CHANGELOG.md

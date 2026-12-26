@@ -10,4 +10,4 @@ Personal flight history: a world map, statistics and import from other apps. Thi
 2. In the AirTrail configuration, enter the address, a new database password and, only the first time, the PostgreSQL administrator password.
 3. Start the app, open AirTrail and create the owner account.
 
-See the "Documentation" tab or [DOCS.md](https://github.com/pawerak/ha-apps/blob/main/airtrail/DOCS.md) (in Polish) for details.
+See the "Documentation" tab or [DOCS.md](https://github.com/pawerak/ha-apps/blob/main/airtrail/DOCS.md) for details.
