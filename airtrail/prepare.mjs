@@ -5,15 +5,15 @@ import pg from 'pg';
 const WAIT_MS = 120_000;
 const RETRY_MS = 3_000;
 
-// Kody PostgreSQL: https://www.postgresql.org/docs/current/errcodes-appendix.html
+// PostgreSQL error codes: https://www.postgresql.org/docs/current/errcodes-appendix.html
 const WRONG_LOGIN = ['28P01', '28000'];
 const NO_DATABASE = '3D000';
 const STARTING_UP = '57P03';
 const NETWORK = ['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'EHOSTUNREACH', 'ECONNRESET'];
 
-const log = (message) => console.error(`[dodatek] ${message}`);
+const log = (message) => console.error(`[app] ${message}`);
 const fail = (message) => {
-  log(`BŁĄD: ${message}`);
+  log(`ERROR: ${message}`);
   process.exit(1);
 };
 
@@ -31,7 +31,7 @@ const isStarting = (err) =>
   NETWORK.includes(err.code) ||
   /timeout|terminated/i.test(err.message);
 
-/** Łączy się z bazą i czeka, jeśli serwer PostgreSQL dopiero startuje. */
+/** Connects to the database, waiting while the PostgreSQL server is still starting. */
 async function connect(config) {
   const deadline = Date.now() + WAIT_MS;
   for (;;) {
@@ -44,9 +44,9 @@ async function connect(config) {
       await client.end().catch(() => {});
       if (!isStarting(err)) throw err;
       if (Date.now() > deadline) {
-        fail(`brak połączenia z PostgreSQL (${host}:${port}): ${err.message || err.code}`);
+        fail(`cannot connect to PostgreSQL (${host}:${port}): ${err.message || err.code}`);
       }
-      log('Czekam na PostgreSQL...');
+      log('Waiting for PostgreSQL...');
       await sleep(RETRY_MS);
     }
   }
@@ -57,7 +57,7 @@ async function createDatabase() {
   try {
     admin = await connect({ user: adminUser, password: adminPassword, database: 'postgres' });
   } catch (err) {
-    fail(`logowanie administratora PostgreSQL („${adminUser}”) nie powiodło się: ${err.message}`);
+    fail(`PostgreSQL administrator login ("${adminUser}") failed: ${err.message}`);
   }
   const role = admin.escapeIdentifier(user);
   const db = admin.escapeIdentifier(database);
@@ -65,15 +65,15 @@ async function createDatabase() {
     const roles = await admin.query('SELECT 1 FROM pg_roles WHERE rolname = $1', [user]);
     if (roles.rowCount === 0) {
       await admin.query(`CREATE ROLE ${role} LOGIN PASSWORD ${admin.escapeLiteral(password)}`);
-      log(`Utworzono użytkownika bazy „${user}”.`);
+      log(`Created database user "${user}".`);
     }
     const databases = await admin.query('SELECT 1 FROM pg_database WHERE datname = $1', [database]);
     if (databases.rowCount === 0) {
       await admin.query(`CREATE DATABASE ${db} OWNER ${role}`);
-      log(`Utworzono bazę „${database}”.`);
+      log(`Created database "${database}".`);
     }
   } catch (err) {
-    fail(`nie udało się utworzyć bazy: ${err.message}`);
+    fail(`could not create the database: ${err.message}`);
   } finally {
     await admin.end();
   }
@@ -90,21 +90,21 @@ try {
   if (![...WRONG_LOGIN, NO_DATABASE].includes(err.code)) fail(err.message);
   if (!adminPassword) {
     fail(
-      `nie mogę otworzyć bazy „${database}” jako „${user}” (${err.message}). ` +
-        'Przy pierwszym uruchomieniu wpisz postgres_admin_password, a dodatek sam założy bazę.',
+      `cannot open database "${database}" as "${user}" (${err.message}). ` +
+        'On first start, set postgres_admin_password and the app will create the database.',
     );
   }
   await createDatabase();
   try {
     await canLogIn();
   } catch (again) {
-    // Istniejącemu użytkownikowi celowo nie zmieniamy hasła.
-    fail(`baza istnieje, ale logowanie jako „${user}” nie działa: ${again.message}. Sprawdź database_password.`);
+    // An existing user's password is deliberately left unchanged.
+    fail(`the database exists, but signing in as "${user}" fails: ${again.message}. Check database_password.`);
   }
 }
-log('Połączenie z bazą działa.');
+log('Database connection works.');
 if (adminPassword) {
-  log('Baza jest gotowa. Możesz usunąć postgres_admin_password z konfiguracji dodatku.');
+  log('The database is ready. You can remove postgres_admin_password from the app configuration.');
 }
 
 const enc = encodeURIComponent;

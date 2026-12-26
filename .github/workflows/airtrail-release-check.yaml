@@ -1,0 +1,54 @@
+name: AirTrail release check
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: airtrail-release-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Look for a new release
+        id: release
+        run: .github/scripts/find-release.sh
+
+      - name: Bump the version
+        if: steps.release.outputs.latest
+        env:
+          LATEST: ${{ steps.release.outputs.latest }}
+        run: |
+          docker build -t airtrail-old airtrail
+          .github/scripts/bump-version.sh "$LATEST"
+
+      # The result goes into the pull request description, so a failure does not stop the job.
+      - name: Test the update
+        id: test
+        if: steps.release.outputs.latest
+        continue-on-error: true
+        run: |
+          docker build -t airtrail-new airtrail
+          .github/scripts/test-update.sh airtrail-old airtrail-new
+
+      - name: Open a pull request
+        if: steps.release.outputs.latest
+        env:
+          CURRENT: ${{ steps.release.outputs.current }}
+          LATEST: ${{ steps.release.outputs.latest }}
+          TEST_RESULT: ${{ steps.test.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/open-pr.sh

@@ -34,4 +34,4 @@ Back up the PostgreSQL app before updating, because a new version may change the
 ## Troubleshooting
 
 - **"Cross-site" error when signing in:** `origin` differs from the address in the browser.
-- **The app does not start:** the reason is in the "Log" tab, in the line starting with `[dodatek] BŁĄD` (log messages are in Polish).
+- **The app does not start:** the reason is in the "Log" tab, in the line starting with `[app] ERROR`.

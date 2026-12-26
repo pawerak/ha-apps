@@ -51,7 +51,7 @@ The [hass-airtrail](https://github.com/owenvoke/hass-airtrail) integration adds 
 
 When a new version appears in this repository, Home Assistant shows an "Update" button. Back up the PostgreSQL app before updating AirTrail, because that is where your flights are stored.
 
-A daily [workflow](.github/workflows/airtrail-nowe-wydanie.yaml) looks for new AirTrail releases. It bumps the version, checks that the app starts on a database from the previous version, and opens a pull request. The change reaches Home Assistant only after the pull request is merged.
+A daily [workflow](.github/workflows/airtrail-release-check.yaml) looks for new AirTrail releases. It bumps the version, checks that the app starts on a database from the previous version, and opens a pull request. The change reaches Home Assistant only after the pull request is merged.
 
 ## Issues
 
