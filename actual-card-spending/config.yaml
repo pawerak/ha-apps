@@ -1,5 +1,5 @@
 name: Actual Card Spending
-version: "26.12.0-1"
+version: "26.12.0-2"
 slug: actual_card_spending
 description: Monthly card spending per account from Actual Budget, as Home Assistant sensors
 url: https://github.com/pawerak/ha-apps/tree/main/actual-card-spending
