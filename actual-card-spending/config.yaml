@@ -1,0 +1,28 @@
+name: Actual Card Spending
+version: "26.12.0-1"
+slug: actual_card_spending
+description: Monthly card spending per account from Actual Budget, as Home Assistant sensors
+url: https://github.com/pawerak/ha-apps/tree/main/actual-card-spending
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+services:
+  - mqtt:need
+options:
+  server_url: http://1773b675-actualbudget:5006
+  api_key: null
+  sync_id: null
+  tag: "#karta"
+  currency: PLN
+  interval_minutes: 60
+schema:
+  server_url: match(^https?://[^/\s]+$)
+  api_key: password
+  sync_id: match(^[0-9a-fA-F-]{36}$)
+  encryption_password: password?
+  tag: match(^#[^#\s]+$)
+  currency: match(^[A-Z]{3}$)
+  interval_minutes: int(15,1440)

@@ -7,6 +7,7 @@ A repository of apps (add-ons) for Home Assistant.
 | App | What it does | Architectures | Port |
 |---|---|---|---|
 | [AirTrail](airtrail/) | Personal flight history with a map and statistics | amd64, aarch64 | 8300 |
+| [Actual Card Spending](actual-card-spending/) | Monthly card spending per account from Actual Budget, as sensors | amd64, aarch64 | none |
 
 ## AirTrail
 
@@ -47,6 +48,10 @@ The full guide, including backups and troubleshooting, is in the [app documentat
 
 The [hass-airtrail](https://github.com/owenvoke/hass-airtrail) integration adds sensors (such as next flight, number of flights and distance), a calendar and a dashboard card. Install it separately, as a custom repository in the Home Assistant Marketplace (HACS on 2026.10 and older). It asks for the AirTrail address and an API key from Settings → Security.
 
+## Actual Card Spending
+
+Adds up tagged card payments from [Actual Budget](https://actualbudget.org) and shows them as one sensor per account. Setup is described in the [app documentation](actual-card-spending/DOCS.md).
+
 ## Updates
 
 When a new version appears in this repository, Home Assistant shows an "Update" button. Back up the PostgreSQL app before updating AirTrail, because that is where your flights are stored.
@@ -59,4 +64,4 @@ Report problems with installing or starting the app [here](https://github.com/pa
 
 ## License
 
-The app uses the official image and logo of the AirTrail project, which is released under the GPL-3.0 license. This is an unofficial app, not affiliated with the AirTrail authors.
+The AirTrail app uses the official image and logo of the AirTrail project, which is released under the GPL-3.0 license. Both apps are unofficial and not affiliated with the authors of AirTrail or Actual Budget.

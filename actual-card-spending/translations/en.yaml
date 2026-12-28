@@ -1,0 +1,21 @@
+configuration:
+  server_url:
+    name: Actual address
+    description: Address of the Actual Budget server, with the port and no trailing slash. The default is the internal address of the "Actual Budget Stable" app (1773b675_actualbudget).
+  api_key:
+    name: Actual API key
+    description: Create it in Actual under Settings → General → Security → API keys, for this budget only and without extra permissions.
+  sync_id:
+    name: Budget Sync ID
+    description: In Actual, Settings → Show advanced settings → Sync ID.
+  encryption_password:
+    name: Budget encryption password
+    description: Only for budgets with end-to-end encryption.
+  tag:
+    name: Card payment tag
+    description: The tag in transaction notes that marks card payments, with the # sign.
+  currency:
+    name: Currency
+    description: Three-letter code shown as the sensor unit, e.g. PLN.
+  interval_minutes:
+    name: Refresh interval (minutes)
