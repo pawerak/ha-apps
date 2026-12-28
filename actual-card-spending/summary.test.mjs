@@ -19,7 +19,7 @@ test('matches the whole tag only', () => {
   assert.ok(!hasTag(null, '#karta'));
 });
 
-test('sums payments, subtracts refunds and splits months', () => {
+test('sums payments, ignores refunds and splits months', () => {
   const result = summarize(
     [
       { date: '2026-11-30', amount: -99900 },
@@ -34,7 +34,7 @@ test('sums payments, subtracts refunds and splits months', () => {
   );
   assert.deepEqual(result, {
     month: '2027-01',
-    spent: 0.25,
+    spent: 0.3,
     payments: 2,
     previous_month_spent: 150.3,
     previous_month_payments: 2,

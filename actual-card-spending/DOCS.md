@@ -24,7 +24,7 @@ Every open account with at least one tagged transaction gets a sensor. Its state
 | `previous_month_spent`, `previous_month_payments` | The same for the previous month, handy for checking against the bank |
 | `last_transaction` | Date of the newest transaction in the account, so you can see how fresh the data is |
 
-- Tagged refunds lower the amount and are not counted as payments.
+- Only money going out counts. Refunds and other incoming transactions are ignored, even when tagged.
 - Dates are the ones stored in Actual. A bank may count a payment on a different day.
 - Only the exact tag counts: `#karta` does not include `#karta-2`.
 - If no report succeeds for three intervals, the sensors become unavailable.
@@ -46,3 +46,4 @@ The reason is in the "Log" tab, in the line starting with `[app] ERROR`:
 - **invalid or expired session token:** the API key is wrong or was revoked.
 - **Budget ... not found:** the Sync ID is wrong, or the key was created for another budget.
 - **server offline or unreachable:** Actual is not running, or the address is wrong.
+- **MQTT is not available (HTTP 400):** the Mosquitto broker has not registered itself with Home Assistant. Restart the Mosquitto app, then this app.
