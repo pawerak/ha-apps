@@ -22,9 +22,12 @@ Every open account with at least one tagged transaction gets a sensor. Its state
 | `month` | The month the state refers to |
 | `payments` | Number of card payments in this month |
 | `previous_month_spent`, `previous_month_payments` | The same for the previous month, handy for checking against the bank |
+| `income` | Money that came into the account in this month |
+| `previous_month_income` | The same for the previous month |
 | `last_transaction` | Date of the newest transaction in the account, so you can see how fresh the data is |
 
-- Only money going out counts. Refunds and other incoming transactions are ignored, even when tagged.
+- Only money going out counts as card spending. Refunds and other incoming transactions are ignored, even when tagged.
+- Income is every incoming transaction, tagged or not, including transfers from your other accounts. The opening balance and refunds with the card tag are left out. Banks define income in different ways, so check the terms of your account.
 - Dates are the ones stored in Actual. A bank may count a payment on a different day.
 - Only the exact tag counts: `#karta` does not include `#karta-2`.
 - If no report succeeds for three intervals, the sensors become unavailable.

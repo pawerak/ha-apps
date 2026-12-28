@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import * as actual from '@actual-app/api';
 import mqtt from 'mqtt';
-import { hasTag, monthStarts, summarize } from './summary.mjs';
+import { hasTag, monthStarts, summarize, summarizeIncome } from './summary.mjs';
 
 const options = JSON.parse(readFileSync('/data/options.json', 'utf8'));
 const now = new Date();
@@ -46,11 +46,20 @@ async function readAccounts() {
       const [latest] = await run(
         query({ account: account.id }).orderBy({ date: 'desc' }).limit(1).select('date'),
       );
+      const incoming = await run(
+        query({ account: account.id, amount: { $gt: 0 }, date: { $gte: previous } }).select([
+          'date',
+          'amount',
+          'notes',
+          'starting_balance_flag',
+        ]),
+      );
       accounts.push({
         id: account.id,
         name: account.name,
         summary: {
           ...summarize(tagged.filter((t) => t.date >= previous), now),
+          ...summarizeIncome(incoming, options.tag, now),
           last_transaction: latest.date,
         },
       });

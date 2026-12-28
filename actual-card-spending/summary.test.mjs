@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hasTag, monthStarts, summarize } from './summary.mjs';
+import { hasTag, monthStarts, summarize, summarizeIncome } from './summary.mjs';
 
 test('month boundaries across the new year', () => {
   assert.deepEqual(monthStarts(new Date(2027, 0, 1, 0, 5)), {
@@ -39,6 +39,23 @@ test('sums payments, ignores refunds and splits months', () => {
     previous_month_spent: 150.3,
     previous_month_payments: 2,
   });
+});
+
+test('sums income without the opening balance and card refunds', () => {
+  const result = summarizeIncome(
+    [
+      { date: '2026-12-01', amount: 500000, starting_balance_flag: true },
+      { date: '2026-12-31', amount: 20050 },
+      { date: '2027-01-01', amount: 900010, starting_balance_flag: false, notes: null },
+      { date: '2027-01-31', amount: 100020, notes: 'Przelew' },
+      { date: '2027-01-10', amount: 7000, notes: 'Zwrot #karta' },
+      { date: '2027-01-11', amount: -3000 },
+      { date: '2027-02-01', amount: 88800 },
+    ],
+    '#karta',
+    new Date(2027, 0, 15),
+  );
+  assert.deepEqual(result, { income: 10000.3, previous_month_income: 200.5 });
 });
 
 test('no transactions', () => {
