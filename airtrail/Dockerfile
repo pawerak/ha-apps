@@ -1,4 +1,4 @@
-FROM johly/airtrail:v3.16.0
+FROM johly/airtrail:v3.17.0
 
 COPY prepare.mjs /app/ha/prepare.mjs
 COPY --chmod=755 run.sh /app/ha/run.sh

@@ -2,7 +2,7 @@
 
 Personal flight history: a world map, statistics and import from other apps. This app runs the official image of the [AirTrail](https://github.com/johanohly/AirTrail) project.
 
-![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
+![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.17.0/static/showcase/toggle.png)
 
 ## In short
 
