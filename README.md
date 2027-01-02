@@ -13,7 +13,7 @@ A repository of apps (add-ons) for Home Assistant.
 
 [AirTrail](https://github.com/johanohly/AirTrail) stores your flights in your own database and shows them on a world map.
 
-![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.16.0/static/showcase/toggle.png)
+![AirTrail preview](https://raw.githubusercontent.com/johanohly/AirTrail/v3.17.0/static/showcase/toggle.png)
 
 - A map of all your flights, a flight list and statistics.
 - Import from MyFlightradar24, App in the Air, TripIt, Flighty, OpenFlights and others.

@@ -1,5 +1,5 @@
 name: AirTrail
-version: "3.16.0-2"
+version: "3.17.0-1"
 slug: airtrail
 description: Personal flight history with a map and statistics
 url: https://github.com/pawerak/ha-apps/tree/main/airtrail
